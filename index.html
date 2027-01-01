@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бинды профессий и оружия · M9K ОДРП</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:44px 5% 80px;max-width:1120px;background:#10131a;color:#f4f6fb;font:16px system-ui}small,h2{color:#8ce5cd;font-weight:700;letter-spacing:1.6px;font-size:13px;text-transform:uppercase}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;margin:10px 0}p,span{color:#aab5c8}header{position:sticky;top:0;background:#10131af7;padding:15px 0;border-bottom:1px solid #303644}section,nav,article{display:flex;gap:10px;align-items:center}input,button{background:#1b212e;color:inherit;border:1px solid #363f51;border-radius:9px;padding:12px;font:inherit;min-width:0}input:first-child{flex:1}#hot{width:160px}nav{margin-top:14px;flex-wrap:wrap;gap:6px}button{cursor:pointer;font-size:14px;padding:9px 13px}button:hover,input:focus{border-color:#8ce5cd}button[aria-pressed=true],button.ok{background:#8ce5cd;color:#102825;font-weight:650}span{margin-left:auto;font-size:14px}h2{margin:30px 0 12px}article{padding:14px 16px;background:#191e29;border-bottom:1px solid #303746}article:first-of-type{border-radius:12px 12px 0 0}b{width:34%;font-weight:550}code{color:#b5ccff;font:15px Consolas,monospace;user-select:all;overflow-wrap:anywhere}article button{margin-left:auto;color:#8ce5cd;min-width:128px} @media(max-width:800px){article{display:grid;grid-template-columns:1fr auto}b{width:auto}code{grid-row:2;grid-column:1/-1}#hot{width:110px}button{padding:8px;font-size:13px}body{padding:22px 4%}span{display:none}}
+#count{color:#aab5c8;margin-top:12px;font-size:14px}main{margin-top:12px}nav{margin:0 0 12px}select{font:inherit;background:#1b212e;color:white;border:1px solid #45516a;border-radius:8px;padding:8px;max-width:100%}h1{clear:both;padding-top:10px}code{flex:1;min-width:0}b{width:26%}button{flex-shrink:0} @media(max-width:800px){b{width:auto}select{font-size:14px}article{grid-template-columns:minmax(0,1fr) auto}code{font-size:14px}nav{flex-wrap:wrap}} </style>
+<button id="download" style="float:right;color:#8ce5cd" title="Сохранить страницу со всеми биндами">↓ Скачать HTML</button><small>M9K &nbsp; / &nbsp; ОДРП</small><h1>Бинды профессий и оружия</h1>
+<p>Укажи клавишу для всех команд или оставь поле пустым, чтобы скопировать шаблон со словом «кнопка».</p>
+<header><nav><button id="jobs">Профессии</button><button id="guns">Оружие</button><select hidden aria-label="Категория оружия"><option value="">Все категории</option></select></nav><section><input id="query" type="search" aria-label="Поиск" placeholder="Поиск по профессии или команде"><input id="hot" aria-label="Клавиша" placeholder="Клавиша: F6" maxlength="24"></section><div id="count"></div></header><main></main><div role="status"></div>
+<script>
+const originalPage='<!doctype html>'+document.documentElement.outerHTML
+document.querySelector('#download').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([originalPage],{type:'text/html;charset=utf-8'}))
+ link.download='binds.html'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+const items=[["SWAT", "swat"], ["SWAT Медик", "swatmedic"], ["SWAT Снайпер", "swatsniper"], ["Автомеханик", "mechanic"], ["Агент S.T.A.R.S", "stars"], ["Агент Umbrella", "umbrellaswat"], ["Адвокат", "advocate"], ["Бандит", "gangster"], ["Банкир", "banker"], ["Барыга", "contrabandist"], ["Бездомный", "hobo"], ["Библиотекарь", "librarian"], ["Варщик кокаина", "cookmeth"], ["Владелец казино", "casinoowner"], ["Военный Полицейский", "armypolis"], ["Генерал", "armygen"], ["Глава SWAT", "swatleader"], ["Глава бандитов", "gangboss"], ["Глава ОМОН", "swatleader"], ["Глава полиции", "chief"], ["Гражданин", "citizen"], ["Гровер", "grover"], ["Громила", "bruiser"], ["Дворник", "janitor"], ["Джаггернаут", "juggernaut"], ["Директор", "mayor"], ["Зубрила", "bookworm"], ["Контрабандист", "contrabandist"], ["Мажорик", "richkid"], ["Маньяк", "serialkiller"], ["Медик", "medic"], ["Мэр", "mayor"], ["Наемный убийца", "hitman"], ["Наркодилер", "drugdealer"], ["ОМОН", "swat"], ["ОМОН Медик", "swatmedic"], ["Оперативник ФСБ", "fbi"], ["Офицер", "armysgt"], ["Охотник за наградой", "bountyhunter"], ["Охранник", "security"], ["Паркурист", "parkourist"], ["Повар", "cook"], ["Подрывник", "terrorist"], ["Позер", "pozer"], ["Полицейский", "police"], ["Профессиональный бандит", "progangster"], ["Профессиональный наемник", "hitmanvip"], ["Профессиональный охранник", "securityvip"], ["Росгвардеец", "rosguard"], ["Рыбак", "fisher"], ["Рядовой", "armypvt"], ["Священник", "priest"], ["Серийный убийца", "advserialkiller"], ["Силач", "strongman"], ["Собака К-9", "dogk9"], ["Специальный Агент Umbrella", "umbrellaspec"], ["Торговец оружием", "gundealer"], ["Трудовик", "teacher_labor"], ["Управляющий Umbrella", "scientist_glava"], ["Ученый Umbrella", "scientist"], ["Учитель биологии", "teacher_biology"], ["Учитель географии", "teacher_geography"], ["Учитель грамматики", "teacher_grammar"], ["Учитель истории", "teacher_history"], ["Учитель литературы", "teacher_literature"], ["Учитель математики", "teacher_math"], ["Учитель музыки", "teacher_music"], ["Учитель химии", "teacher_chemistry"], ["Фарцовщик", "grover"], ["ФБР", "fbi"], ["Физрук", "teacher_sport"], ["Шахтер", "miner"], ["Школьник", "citizen"], ["Школьница", "studentw"]],el=t=>document.createElement(t),main=document.querySelector('main'),statusBox=document.querySelector('[role=status]'),count=document.querySelector('#count'),q=document.querySelector('#query'),hot=document.querySelector('#hot')
+const weapons={"Винтовки": [["Winchester 1873", "m9k_winchester73"], ["ACR", "m9k_acr"], ["AK-47", "m9k_ak47"], ["AK-74", "m9k_ak74"], ["AMD-65", "m9k_amd65"], ["AN-94", "m9k_an94"], ["AS VAL", "m9k_val"], ["F2000", "m9k_f2000"], ["FAMAS", "m9k_famas"], ["FN FAL", "m9k_fal"], ["HK G36", "m9k_g36"], ["HK416", "m9k_m416"], ["HK G3A3", "m9k_g3a3"], ["L85", "m9k_l85"], ["M14 SP", "m9k_m14sp"], ["M16A4 ACOG", "m9k_m16a4_acog"], ["M4A1 Iron", "m9k_m4a1"], ["FN SCAR", "m9k_scar"], ["SR-3M Vikhr", "m9k_vikhr"], ["Steyr AUG A3", "m9k_auga3"], ["TAR-21", "m9k_tar21"]], "Пулемёты": [["Ares Shrike", "m9k_ares_shrike"], ["FG 42", "m9k_fg42"], ["M1918 BAR", "m9k_m1918bar"], ["M249 LMG", "m9k_m249lmg"], ["M60 Machine Gun", "m9k_m60"], ["PKM", "m9k_pkm"], ["M134 Minigun", "m9k_minigun"]], "Пистолеты": [["Colt 1911", "m9k_colt1911"], ["Colt Python", "m9k_coltpython"], ["Desert Eagle", "m9k_deagle"], ["Glock 18", "m9k_glock"], ["HK USP", "m9k_usp"], ["HK45C", "m9k_hk45"], ["M29 Satan", "m9k_m29satan"], ["M92 Beretta", "m9k_m92beretta"], ["Luger P08", "m9k_luger"], ["Taurus Raging Bull", "m9k_ragingbull"], ["Taurus с прицелом", "m9k_scoped_taurus"], ["Remington 1858", "m9k_remington1858"], ["S&W Model 3 Russian", "m9k_model3russian"], ["S&W Model 500", "m9k_model500"], ["S&W Model 627", "m9k_model627"], ["SIG Sauer P229R", "m9k_sig_p229r"], ["TEC-9", "m9k_tec9"]], "Дробовики": [["Benelli M3", "m9k_m3"], ["Browning Auto 5", "m9k_browningauto5"], ["Ithaca 37", "m9k_ithacam37"], ["Mossberg 590", "m9k_mossberg590"], ["Pancor Jackhammer", "m9k_jackhammer"], ["Remington 870", "m9k_remington870"], ["SPAS 12", "m9k_spas12"], ["Striker 12", "m9k_striker12"], ["Winchester 1897", "m9k_1897winchester"], ["Winchester 1887", "m9k_1887winchester"], ["Double Barrel Shotgun", "m9k_dbarrel"], ["USAS-12", "m9k_usas"]], "Снайперские винтовки": [["AI AW50", "m9k_aw50"], ["Barrett M82", "m9k_barret_m82"], ["Barrett M98B", "m9k_m98b"], ["СВУ", "m9k_svu"], ["HK SL8", "m9k_sl8"], ["CheyTac Intervention", "m9k_intervention"], ["M24", "m9k_m24"], ["PSG-1", "m9k_psg1"], ["Remington 7615P", "m9k_remington7615p"], ["SVD Dragunov", "m9k_dragunov"], ["SVT 40", "m9k_svt40"], ["Thompson Center Contender", "m9k_contender"]], "ПП": [["Honey Badger", "m9k_honeybadger"], ["ПП-19 Бизон", "m9k_bizonp19"], ["FN P90", "m9k_smgp90"], ["HK MP5", "m9k_mp5"], ["HK MP7", "m9k_mp7"], ["HK UMP45", "m9k_ump45"], ["HK USC", "m9k_usc"], ["KAC PDW", "m9k_kac_pdw"], ["KRISS Vector", "m9k_vector"], ["Magpul PDR", "m9k_magpulpdr"], ["MP40", "m9k_mp40"], ["MP5SD", "m9k_mp5sd"], ["MP9", "m9k_mp9"], ["Sten", "m9k_sten"], ["Thompson (Tommy Gun)", "m9k_thompson"], ["UZI", "m9k_uzi"]]}
+const filter=document.querySelector('select'),jobs=document.querySelector('#jobs'),guns=document.querySelector('#guns')
+for(const name of Object.keys(weapons))filter.add(new Option(name,name))
+let weapon=false
+function switchMode(mode){
+weapon=mode;filter.hidden=!mode;filter.value='';q.value=''
+q.placeholder=mode?'Поиск по названию или ID оружия':'Поиск по профессии или команде'
+jobs.setAttribute('aria-pressed',!mode);guns.setAttribute('aria-pressed',mode);draw()
+}
+jobs.onclick=()=>switchMode(false);guns.onclick=()=>switchMode(true);filter.onchange=draw
+function normalize(s){return s.toLowerCase().replaceAll('ё','е').trim()}
+function draw(){
+main.replaceChildren();statusBox.textContent='';let n=0
+let k=hot.value.trim()||(weapon?'Кнопка':'кнопка')
+if(k.toLowerCase()!=='кнопка'&&!/^[a-z0-9_]+$/i.test(k)){count.textContent='';statusBox.textContent='Используй латиницу, цифры или подчёркивание. Например, F6 или mouse4.';return}
+let total=0
+for(const [category,list] of Object.entries(weapon?weapons:{all:items})){
+if(weapon&&filter.value&&filter.value!==category)continue
+total+=list.length
+let rows=list.filter(([name,id])=>normalize(name+' /'+id).includes(normalize(q.value)))
+if(weapon&&rows.length){let h=el('h2');h.textContent=category+' · '+rows.length;main.append(h)}
+for(let [name,id] of rows){
+n++;let row=el('article'),title=el('b'),code=el('code'),btn=el('button')
+title.textContent=name;code.textContent='bind '+k+' "'+(weapon?'use ':'say /')+id+'"';btn.textContent='Копировать';btn.setAttribute('aria-label','Копировать · '+name)
+btn.onclick=async()=>{
+statusBox.textContent=''
+try{await navigator.clipboard.writeText(code.textContent)}catch{
+let r=document.createRange(),s=getSelection();r.selectNodeContents(code);s.removeAllRanges();s.addRange(r)
+try{if(!document.execCommand('copy'))throw Error();s.removeAllRanges()}catch{btn.textContent='Нажми Ctrl+C';return}}
+btn.textContent='✓ Скопировано';btn.className='ok';setTimeout(()=>{btn.textContent='Копировать';btn.className=''},1500)}
+row.append(title,code,btn);main.append(row)
+}
+}
+count.textContent=n+' из '+total;if(!n)main.textContent='Ничего не найдено. Измени запрос.'
+window.scrollTo(0,0)}
+q.oninput=hot.oninput=draw;switchMode(location.hash==="#weapons")
+</script></html>
